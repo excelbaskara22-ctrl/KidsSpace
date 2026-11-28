@@ -1,27 +1,47 @@
 # KidSpace — Protect. Guide. Educate.
-Interactive demo prototype: Parent Mode, Kids Mode, AI Smart Access Guardian, 6 educational games.
-All monitoring, AI age assurance and app blocking are SIMULATED. No images, biometrics or ID documents are collected.
 
-## Deploy (static, no server)
-Upload `index.html` to GitHub Pages / Netlify / Vercel / Cloudflare Pages. That single file is the whole app
-(React 18 + Tailwind load from CDNs; app code is precompiled, no Babel at runtime).
+KidSpace is a child digital wellbeing platform designed to empower parents to create safer digital environments, build healthier screen-time habits, and encourage meaningful learning experiences for children.
 
-## Edit & rebuild
-Edit `src/app.jsx`, then `npm i && node build.mjs` → regenerates `index.html`.
+## Features
 
-## Blank-page incident (root cause)
-`src/app.jsx` declared `const PL` twice: planets (Science Explorer) and, after the Guardian feature, the access-policy map.
-A duplicate top-level `const` is a SyntaxError, so the whole script failed to compile and nothing rendered.
-Fixes: policy map renamed `POL`; JSX is precompiled at build time (a compile error can no longer ship silently);
-saved data is validated by `san()` on load; an error boundary shows a Retry/Go-home/Reset screen instead of a blank page;
-a load watchdog explains CDN/script failures. The previous broken file is kept in `backup/`.
+- **Parent Mode:** Screen-time monitoring, app management, schedules, reports, and parental guidance.
+- **Kids Mode:** Child-friendly dashboard, healthy routines, achievements, and interactive learning.
+- **Educational Games:** Eco Explorer, Math Adventure, Science Explorer, Memory Match, Slide Puzzle, and Creative World.
+- **Smart Access Guardian:** A simulated parental approval workflow for restricted or unlisted applications and websites.
+- **Healthy Digital Routines:** Bedtime and nap reminders to support balanced digital habits.
 
-## Saved data
-Stored in the browser under localStorage key `ks`. Invalid fields fall back to defaults; valid fields are kept.
-"Reset demo data" erases only that key's contents (points, game counts, requests, history, schedules, settings).
+## Privacy & Prototype Limitations
 
-## Tests (Playwright, need a local React bundle; see tests/*.mjs headers)
-Parent/Guardian, Kids/games, and corrupted-storage/error-boundary suites.
+KidSpace is an interactive prototype. Monitoring, app restrictions, access detection, and age-assurance functionality are simulated and are not connected to real device-level monitoring.
+
+The prototype does not collect children's identity documents, facial images, or biometric data.
+
+## Deployment
+
+KidSpace can be deployed as a static website using GitHub Pages.
+
+The compiled application is provided through `index.html`.
+
+## Development
+
+The source code is located in `src/app.jsx`.
+
+To rebuild the application after modifying the source code:
+
+```bash
+npm install
+node build.mjs
+```
+
+This regenerates `index.html`.
 
 ## Limitations
-Simulated data and monitoring; reminders fire only while the page is open; state lives in one browser; needs internet for CDNs.
+
+- Monitoring and app-blocking functionality are simulated.
+- Reminders operate while the page is open.
+- Demo progress is stored locally in the browser.
+- Internet access is required for external scripts and fonts.
+
+---
+
+**KidSpace — Protect. Guide. Educate.**
